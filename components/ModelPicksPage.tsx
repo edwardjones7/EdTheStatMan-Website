@@ -6,7 +6,7 @@ import type { LockedBetTeaser } from '@/lib/teaser'
 import TodaysBets from './TodaysBets'
 import Link from 'next/link'
 import type { ComponentType, ReactNode } from 'react'
-import { IconChartBar, IconTrendUp, IconNews } from './Icons'
+import { IconTrendUp, IconNews } from './Icons'
 
 interface Props {
   rows: TodaysBet[]
@@ -59,13 +59,6 @@ export default function ModelPicksPage({
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: '20px',
           }}>
-            <InfoCard
-              icon={IconChartBar}
-              title="Backed by Systems"
-              text="Every pick is driven by data-backed betting systems with tracked records across NFL, NBA, College Football, and College Basketball."
-              href="/vault/systems"
-              linkText="View Betting Systems"
-            />
             <InfoCard
               icon={IconTrendUp}
               title="Trend-Informed"
