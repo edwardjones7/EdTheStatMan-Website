@@ -57,7 +57,7 @@ export default function TodaysBrief({ brief, proof }: { brief: Brief; proof?: Pr
             </p>
           ) : (
             <p className="brief__summary brief__summary--quiet">
-              No plays posted yet. The card goes up the night before.
+              No plays posted yet.
             </p>
           )}
 

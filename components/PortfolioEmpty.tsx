@@ -15,8 +15,8 @@ export default function PortfolioEmpty({ proof, isMember }: { proof: ProofData; 
     <div className="portfolio-empty">
       <p className="portfolio-empty__lead">
         {isMember
-          ? 'No open plays right now. The card goes up the night before, and alerts go out by email, push and Discord when it does.'
-          : 'No open plays right now. The card goes up the night before. Here is how the graded picks have done.'}
+          ? 'No open plays right now. Alerts go out by email, push and Discord when the card goes up.'
+          : 'No open plays right now. Here is how the graded picks have done.'}
       </p>
       <ProofStrip proof={proof} />
       {!isMember && (
