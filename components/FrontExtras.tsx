@@ -10,7 +10,7 @@ import FillList from './FillList'
 export function InjuryCard({ games }: { games: InjuryGame[] }) {
   if (games.length === 0) return null
   return (
-    <section className="front-card front-card--fill">
+    <section className="front-card front-card--fill front-inj-card">
       <header className="front-hd"><h2>Injury report</h2><span className="front-dim front-hd__note">Out &amp; doubtful</span></header>
       <FillList className="front-list front-fill--tall" fallback={6}>
         {games.map(g => (

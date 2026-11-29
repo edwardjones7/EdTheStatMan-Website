@@ -9,9 +9,7 @@ import type { ProofData } from '@/lib/proof'
 import { BOOK_LABEL, shortDate, type RecentResult } from '@/lib/proof'
 import { minus } from '@/lib/home-board'
 import { TRIAL_DAYS } from '@/lib/offer'
-import {
-  lineMovers, leadStory, stories, upcomingFirst, type VaultLeader,
-} from '@/lib/home-front'
+import { leadStory, stories, upcomingFirst, type VaultLeader } from '@/lib/home-front'
 import type { HeroCta } from './HomeHero'
 import HomeTrialButton from './HomeTrialButton'
 import HomeFreeBox from './HomeFreeBox'
@@ -20,7 +18,7 @@ import LiveStrip from './live/LiveStrip'
 import LivePicks from './live/LivePicks'
 import NextUp from './live/NextUp'
 import MyTeams from './MyTeams'
-import { LiveWhen, LiveLine, JustMoved } from './live/LiveCells'
+import { LiveWhen, LiveLine } from './live/LiveCells'
 import type { PickTrack } from '@/lib/live/types'
 import NewsCard from './live/NewsCard'
 import UnitsChart from './UnitsChart'
@@ -28,11 +26,13 @@ import { InjuryCard, NotesCard, WireCard } from './FrontExtras'
 import type { WireItem } from '@/lib/wire'
 import type { NewsEntry, InjuryGame } from '@/lib/home-feeds'
 import type { MatchupNotes } from '@/lib/home-notes'
+import type { EdNote as EdNoteData } from '@/lib/ed-note'
+import EdNote from './EdNote'
 
 /**
  * The homepage as a sports front page (Nov 2026): a lines strip like a scores
- * bar, then three columns of modules. Server-rendered from data that is either
- * public (lines, moves, Vault records, the graded record) or already gated
+ * bar, Ed's note, then three columns of modules. Server-rendered from data that
+ * is either public (lines, Vault records, the graded record) or already gated
  * (the brief drops locked picks and keeps only a count).
  */
 export interface HomeFrontProps {
@@ -51,6 +51,8 @@ export interface HomeFrontProps {
   injuries: InjuryGame[]
   notes: MatchupNotes[]
   wire: WireItem[]
+  /** "From Ed" (lib/ed-note.ts): fresh for everyone, stale for admins only. */
+  edNote: EdNoteData | null
 }
 
 function Cta({ cta, locked, isToday }: { cta: HeroCta; locked: number; isToday: boolean }) {
@@ -80,10 +82,9 @@ function Cta({ cta, locked, isToday }: { cta: HeroCta; locked: number; isToday: 
 
 const RESULT_MARK = { win: 'W', loss: 'L', push: 'P' } as const
 
-export default function HomeFront({ board, brief, proof, series, recent, leaders, cta, signedOut, tracks, news, injuries, notes, wire }: HomeFrontProps) {
-  const lead = leadStory(board, proof)
-  const cards = stories(board, brief, lead)
-  const movers = lineMovers(board)
+export default function HomeFront({ board, brief, proof, series, recent, leaders, cta, signedOut, tracks, news, injuries, notes, wire, edNote }: HomeFrontProps) {
+  const lead = leadStory(proof)
+  const cards = stories(brief)
   const rows = board ? upcomingFirst(board.rows) : []
   const h = proof.headline
   const cardLabel = brief.date ? (brief.isToday ? "Tonight's card" : 'Latest card') : "Tonight's card"
@@ -98,6 +99,8 @@ export default function HomeFront({ board, brief, proof, series, recent, leaders
         seedHref={board?.href ?? '/desk'}
         seedGames={board?.games ?? 0}
       />
+
+      {edNote && <div className="container front-ed-wrap"><EdNote note={edNote} /></div>}
 
       <div className="container front-grid">
         <aside className="front-left" aria-label="Today and the Vault">
@@ -121,29 +124,12 @@ export default function HomeFront({ board, brief, proof, series, recent, leaders
             )}
           </section>
 
-          {movers.length > 0 && (
-            <section className="front-card">
-              <header className="front-hd"><h2>Line movers</h2>{board && <Link href={board.href}>Full board</Link>}</header>
-              <ul className="front-list">
-                {movers.map(m => (
-                  <li key={m.key}>
-                    <Link href={m.href} className="front-mv">
-                      <span className="front-mv__logos"><TeamLogo sport={m.sport} abbrev={m.away} size={18} /><TeamLogo sport={m.sport} abbrev={m.home} size={18} /></span>
-                      <span className="front-pick"><b>{m.matchup} <JustMoved gameId={m.gameId} /></b><small>{m.detail}</small></span>
-                      <span className={`front-mv__n front-mv__n--${m.tone}`}>
-                        {m.tone !== 'move' && <span className="front-mv__arrow" aria-label={m.tone === 'up' ? 'total up' : 'total down'}>{m.tone === 'up' ? '▲' : '▼'}</span>}
-                        {m.value}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          {/* Injuries straight under the card: the most useful thing on the
+              page after the picks. It also holds the column's stretch, see
+              .front-inj-card in home.css. */}
+          <InjuryCard games={injuries} />
 
           <WireCard items={wire} />
-
-          <InjuryCard games={injuries} />
         </aside>
 
         <div className="front-main">

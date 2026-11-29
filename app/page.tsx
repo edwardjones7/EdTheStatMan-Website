@@ -20,6 +20,7 @@ import { trackPick, type TrackGame } from '@/lib/live/track'
 import { loadFrontFeeds } from '@/lib/home-feeds'
 import { loadMatchupNotes } from '@/lib/home-notes'
 import { loadWire } from '@/lib/wire'
+import { readEdNote, ED_NOTE_KEY } from '@/lib/ed-note'
 import type { PickTrack } from '@/lib/live/types'
 import '@/styles/home.css'
 
@@ -148,6 +149,11 @@ export default async function Home() {
     : trial.available ? { kind: 'trial' }
     : { kind: 'plans', expired: membership === 'expired' }
 
+  // "From Ed": visitors see it only while fresh; admins also see a stale one,
+  // marked, so it is clear why it is not showing.
+  const edNoteAll = readEdNote(raw[ED_NOTE_KEY])
+  const edNote = edNoteAll && (edNoteAll.fresh || isAdmin) ? edNoteAll : null
+
   const front = (
     <HomeFront
       board={board}
@@ -162,7 +168,10 @@ export default async function Home() {
       news={feeds.news}
       injuries={feeds.injuries}
       notes={notes}
-      wire={[...wireAll].sort((a, b) => b.weight - a.weight).slice(0, 5)}
+      // Injury briefs only: line moves are off the front page (bad source
+      // lines read as huge moves). /news still carries them.
+      wire={wireAll.filter(w => w.kind === 'injury').sort((a, b) => b.weight - a.weight).slice(0, 5)}
+      edNote={edNote}
     />
   )
 
@@ -171,7 +180,7 @@ export default async function Home() {
       {isAdmin ? (
         // Admin gets the interactive editor with a single pencil FAB
         // (LiveTicker is rendered inside HomeEditor for admins)
-        <HomeEditor content={content} hero={front} />
+        <HomeEditor content={content} hero={front} edNoteText={edNoteAll?.text ?? ''} />
       ) : (
         // Everyone else gets static server-rendered sections
         // (the ticker is rendered globally by the root layout)

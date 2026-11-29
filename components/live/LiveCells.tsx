@@ -24,10 +24,3 @@ export function LiveLine({ gameId, kind, fallback }: { gameId: string; kind: 'sp
   if (!now) return <>{fallback}</>
   return <span className="front-moved" title={`Was ${fallback} at the last Desk sync`}>{now}</span>
 }
-
-/** "Just moved" marker for the Line movers card. */
-export function JustMoved({ gameId }: { gameId: string }) {
-  const g = useLive().byId.get(gameId)
-  if (!g || !(g.spreadJustMoved || g.totalJustMoved)) return null
-  return <span className="front-just">just moved</span>
-}

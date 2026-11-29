@@ -6,6 +6,7 @@ import type { AllSiteContent } from '@/lib/site-content'
 import Features from './Features'
 import CTASection from './CTASection'
 import { AdminActions, useAdminKit } from './admin-kit/AdminKit'
+import { EdNoteButton } from './EdNoteEditor'
 
 interface Props {
   /**
@@ -23,6 +24,8 @@ interface Props {
    */
   hero?: ReactNode
   content: AllSiteContent
+  /** The saved "From Ed" text (lib/ed-note.ts), to prefill its editor. */
+  edNoteText?: string
 }
 
 /**
@@ -30,7 +33,7 @@ interface Props {
  * action) editable by admins. "Edit page text" in the admin bar outlines them
  * and scrolls there; Save writes only the sections that changed.
  */
-export default function HomeEditor({ content, brief, hero }: Props) {
+export default function HomeEditor({ content, brief, hero, edNoteText = '' }: Props) {
   const kit = useAdminKit()
   const router = useRouter()
   const [editMode, setEditMode] = useState(false)
@@ -112,7 +115,10 @@ export default function HomeEditor({ content, brief, hero }: Props) {
               <span className="akit-bar__meta">Click any outlined text at the bottom of the page to change it</span>
             </>
           ) : (
-            <button type="button" className="akit-btn akit-btn--primary" onClick={start}>Edit page text</button>
+            <>
+              <EdNoteButton current={edNoteText} />
+              <button type="button" className="akit-btn akit-btn--primary" onClick={start}>Edit page text</button>
+            </>
           )}
         </AdminActions>
       )}
