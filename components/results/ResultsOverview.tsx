@@ -67,7 +67,8 @@ export default function ResultsOverview({ rows: allRows, month, sport }: { rows:
   const rows = allRows.filter(r => bookOf(r) === 'members')
   const free = computeRecord(allRows.filter(r => bookOf(r) === 'free'))
   const total = computeRecord(rows)
-  const sports = sportSeasonBreakdown(rows)
+  // Most units won first, down to the most lost.
+  const sports = sportSeasonBreakdown(rows).sort((a, b) => b.units - a.units)
   const sportRows = (s: string) => rows.filter(r => String(r.sport ?? '').trim().toUpperCase() === s)
 
   const chartSport = sport && sports.some(s => s.sport === sport) ? sport : null

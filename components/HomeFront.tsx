@@ -87,6 +87,11 @@ export default function HomeFront({ board, brief, proof, series, recent, leaders
   const cards = stories(brief)
   const rows = board ? upcomingFirst(board.rows) : []
   const h = proof.headline
+  // Every Desk game on the card, locked picks included (game only, see Brief).
+  const pickGameIds = Array.from(new Set([
+    ...brief.visible.map(p => p.gameId).filter((id): id is string => id != null),
+    ...brief.lockedGameIds,
+  ]))
   const cardLabel = brief.date ? (brief.isToday ? "Tonight's card" : 'Latest card') : "Tonight's card"
 
   return (
@@ -98,6 +103,7 @@ export default function HomeFront({ board, brief, proof, series, recent, leaders
         seedTitle={board?.title ?? ''}
         seedHref={board?.href ?? '/desk'}
         seedGames={board?.games ?? 0}
+        pickGameIds={pickGameIds}
       />
 
       {edNote && <div className="container front-ed-wrap"><EdNote note={edNote} /></div>}

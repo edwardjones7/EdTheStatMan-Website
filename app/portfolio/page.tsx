@@ -171,7 +171,7 @@ export default async function Portfolio() {
                 <p>
                   {total > 0
                     ? <>{total} {total === 1 ? 'play' : 'plays'}{sports.length ? ` · ${sports.join(', ')}` : ''}{lockedFree > 0 ? ` · ${lockedFree} free with an account` : ''}{lockedPaid > 0 ? ` · ${lockedPaid} members only` : ''}. Scores and cover status update live while games are on.</>
-                    : 'The card goes up the night before. Alerts go out by email, push and Discord when it does.'}
+                    : 'Alerts go out by email, push and Discord the moment the card goes up.'}
                 </p>
               </div>
             </header>
@@ -254,7 +254,7 @@ export default async function Portfolio() {
               <section className="pf-panel">
                 <header className="pf-panel__hd"><h2>How the card works</h2></header>
                 <ul className="pf-how">
-                  <li><b>Posted the night before.</b> Alerts go out by email, push and Discord the moment a play lands.</li>
+                  <li><b>Alerted the moment it lands.</b> Email, push and Discord go out as soon as a play is posted.</li>
                   <li><b>Tracked live.</b> Each play shows its game&rsquo;s score and whether it is covering while the game is on.</li>
                   <li><b>Graded in public.</b> A final reads &ldquo;unofficial&rdquo; until Ed grades it; then it goes on the <Link href="/portfolio/performance">results page</Link>, win or lose.</li>
                   <li><b>Backed by the Vault.</b> The plays come out of the <Link href="/vault/systems">systems</Link> and <Link href="/vault/trends">trends</Link> on the Research Desk.</li>

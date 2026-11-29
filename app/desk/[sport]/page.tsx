@@ -324,6 +324,7 @@ export default async function DeskSport({
           seedTitle={stripTitle}
           seedHref={`/desk/${sport}`}
           seedGames={boardGames.length}
+          pickGameIds={Object.keys(betCounts)}
         />
 
         <section className="dk-body">
